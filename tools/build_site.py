@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from md2html import parse_metadata, convert_markdown_to_html, inject_date, HTML_TEMPLATE
 from directives import process_directives
+from feed import build_feed
 
 ROOT = Path(__file__).parent.parent
 SRC_POSTS = ROOT / "src" / "posts"
@@ -23,6 +24,7 @@ SRC_PHOTOBLOG = ROOT / "src" / "photoblog"
 OUT_PHOTOBLOG = ROOT / "photoblog"
 SRC_INDEX = ROOT / "src" / "index.html"
 OUT_INDEX = ROOT / "index.html"
+OUT_FEED = ROOT / "feed.xml"
 
 REQUIRED_FIELDS = ["title", "date"]
 
@@ -103,12 +105,15 @@ def write_post(html: str, out_path: Path) -> None:
     out_path.write_text(html, encoding="utf-8")
 
 
-def post_to_index_entry(post: Post, filename: str) -> dict:
+def post_to_index_entry(post: Post, filename: str, section: str) -> dict:
     """Extract index entry data from a post."""
     return {
         "title": post.metadata["title"],
         "date": post.metadata["date"],
         "filename": filename,
+        "section": section,
+        "content": post.content,
+        "summary": post.metadata.get("summary"),
         "type": post.metadata.get("type"),
         "unlisted": is_true(post.metadata, "unlisted"),
     }
@@ -181,7 +186,7 @@ def build_posts(src_dir: Path, out_dir: Path, label: str, back_section: str = "p
         print(f"  {md_path.name} -> {out_path.name}")
 
         # Collect for index
-        index_entries.append(post_to_index_entry(post, out_path.name))
+        index_entries.append(post_to_index_entry(post, out_path.name, back_section))
 
     return index_entries
 
@@ -211,6 +216,9 @@ def main(include_unlisted: bool = False):
     listed_posts = filter_listed(post_entries, include_unlisted)
     listed_photoblog = filter_listed(photoblog_entries, include_unlisted)
     build_index(listed_posts, listed_photoblog)
+
+    print("\nBuilding feed...")
+    build_feed(post_entries + photoblog_entries, OUT_FEED)
 
     print("\nDone!")
 

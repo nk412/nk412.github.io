@@ -19,6 +19,7 @@ Create markdown files in `src/posts/`. Each post requires metadata at the top:
 | `@@photos` | true/false | If true, adds lazy loading to images (default: false) |
 | `@@essay` | flag | Centered single-column layout; enables `::bleed:` full-width images |
 | `@@theme` | dark | Dark background, for night photography essays |
+| `@@summary` | any string | Summary shown in the RSS feed (default: the `::dek`, else the first paragraph) |
 
 ## Content Directives
 
