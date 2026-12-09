@@ -28,6 +28,7 @@ HTML_TEMPLATE = """\
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../styles.css">
+    <link rel="alternate" type="application/rss+xml" title="nk412" href="/feed.xml">
 </head>
 <body{body_class}>
     <div class="container{container_class}">
