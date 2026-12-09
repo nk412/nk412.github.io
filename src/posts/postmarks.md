@@ -1,5 +1,6 @@
 @@title: Field notes on agent-assisted coding with Claude
 @@date: 20260111
+@@summary: Postmarks is a small project that lets you build little SVGs with a fun amount of customization.
 
 # Field notes on agent-assisted coding with Claude
 
