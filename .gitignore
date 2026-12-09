@@ -1,5 +1,6 @@
 # Generated files (built by GitHub Actions)
 /index.html
+/feed.xml
 /posts/*.html
 /photoblog/*.html
 __pycache__

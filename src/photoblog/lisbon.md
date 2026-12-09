@@ -1,5 +1,6 @@
 @@title: Lisbon
 @@date: 20240501
+@@summary: Cais do Sodré, Linha 28, Praça do Comércio and Pastéis de Belém.
 @@wide
 
 
