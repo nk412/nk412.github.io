@@ -105,12 +105,12 @@ def write_post(html: str, out_path: Path) -> None:
     out_path.write_text(html, encoding="utf-8")
 
 
-def post_to_index_entry(post: Post, filename: str, section: str) -> dict:
+def post_to_index_entry(post: Post, slug: str, section: str) -> dict:
     """Extract index entry data from a post."""
     return {
         "title": post.metadata["title"],
         "date": post.metadata["date"],
-        "filename": filename,
+        "slug": slug,
         "section": section,
         "content": post.content,
         "summary": post.metadata.get("summary"),
@@ -135,7 +135,7 @@ def generate_post_list(posts: list[dict], url_prefix: str = "posts") -> str:
         type_suffix = f' <span style="color: #999;">({post["type"]})</span>' if post["type"] else ""
         lines.append(
             f'        <small style="font-family: monospace; color: #999;">{date_formatted}</small> '
-            f'/ <a href="{url_prefix}/{post["filename"]}">{post["title"]}</a>{type_suffix}<br>'
+            f'/ <a href="{url_prefix}/{post["slug"]}">{post["title"]}</a>{type_suffix}<br>'
         )
     lines.append('        </div>')
     return "\n".join(lines)
@@ -186,7 +186,7 @@ def build_posts(src_dir: Path, out_dir: Path, label: str, back_section: str = "p
         print(f"  {md_path.name} -> {out_path.name}")
 
         # Collect for index
-        index_entries.append(post_to_index_entry(post, out_path.name, back_section))
+        index_entries.append(post_to_index_entry(post, out_path.stem, back_section))
 
     return index_entries
 
@@ -200,7 +200,7 @@ def filter_listed(entries: list[dict], include_unlisted: bool) -> list[dict]:
         elif include_unlisted:
             listed.append({**entry, "type": "unlisted"})
         else:
-            print(f"  Skipping {entry['filename']} (unlisted)")
+            print(f"  Skipping {entry['slug']} (unlisted)")
     return listed
 
 
