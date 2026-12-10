@@ -7,9 +7,11 @@
 
 import argparse
 import http.server
+import os
 import socketserver
 import threading
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from watchfiles import watch
 from build_site import main as build_site
@@ -21,8 +23,15 @@ PORT = 8000
 
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
     """HTTP handler that disables caching for HTML only."""
+    def translate_path(self, path):
+        """Serve /posts/foo from posts/foo.html, as GitHub Pages does."""
+        fs_path = super().translate_path(path)
+        if not os.path.exists(fs_path) and os.path.isfile(fs_path + ".html"):
+            return fs_path + ".html"
+        return fs_path
+
     def end_headers(self):
-        if self.path.endswith((".html", "/")):
+        if Path(urlsplit(self.path).path).suffix in ("", ".html"):
             self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
@@ -34,7 +43,6 @@ class ReuseAddrServer(socketserver.TCPServer):
 
 def serve():
     """Run HTTP server in background thread."""
-    import os
     os.chdir(ROOT)
 
     with ReuseAddrServer(("", PORT), NoCacheHandler) as httpd:

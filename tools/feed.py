@@ -64,7 +64,7 @@ def rfc822_date(date_str: str) -> str:
 
 
 def render_item(entry: dict) -> str:
-    url = urljoin(SITE_URL, f'{entry["section"]}/{entry["filename"]}')
+    url = urljoin(SITE_URL, f'{entry["section"]}/{entry["slug"]}')
     return (
         "    <item>\n"
         f"      <title>{escape(entry['title'])}</title>\n"
